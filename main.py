@@ -31,6 +31,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         player.draw(screen)
+        player.update(dt)
         
         #Updates the contents of the display   
         pygame.display.flip()

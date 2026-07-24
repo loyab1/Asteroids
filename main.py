@@ -1,7 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
-
+from player import *
 
 
 def RunningLog():
@@ -18,8 +18,9 @@ def main():
     frameclock = pygame.time.Clock()
     #Initialize game window
     screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     RunningLog()
-
+    
 
     while True:
         log_state()
@@ -29,7 +30,9 @@ def main():
             #Close game window
             if event.type == pygame.QUIT:
                 return
-        #Updates the contents of the displaye   
+        player.draw(screen)
+        
+        #Updates the contents of the display   
         pygame.display.flip()
 
 
